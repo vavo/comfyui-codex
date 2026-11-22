@@ -5,7 +5,11 @@ Use this reference when the task involves calling ComfyUI from code, checking en
 For a compact route table, read `api-endpoints.md` first. Use this file for integration strategy and operational loops.
 
 Primary sources:
-- https://docs.comfy.org/development/api-development/overview
+- https://docs.comfy.org/development/run-workflows/overview
+- https://docs.comfy.org/api-reference/v2/overview
+- https://docs.comfy.org/development/comfyui-server/api-proxy
+- https://docs.comfy.org/comfy-cli/getting-started
+- https://docs.comfy.org/development/comfy-router/quickstart
 - https://docs.comfy.org/development/comfyui-server/comms_overview
 - https://docs.comfy.org/development/comfyui-server/comms_routes
 - https://docs.comfy.org/development/comfyui-server/comms_messages
@@ -17,9 +21,44 @@ Primary sources:
 
 ## Choose The API
 
+Use this order for new integrations:
+
+| Need | Prefer | Authentication and boundary |
+| --- | --- | --- |
+| Run workflows from Python or TypeScript across Cloud, deployments, or self-hosted | Comfy API v2 + official SDK | `Authorization: Bearer <api-key>` on Cloud/deployments; self-hosted uses the local proxy and is unauthenticated by default |
+| Full control of a local ComfyUI instance | Raw Server API | Usually local and unauthenticated; exposes queue, node info, model folders, and WebSocket events |
+| One direct Partner model call without composing a graph | Comfy Router | Use the Router API and its model-specific request shape; check current Router limitations |
+| Existing code using the old Cloud surface | Cloud API v1 | `X-API-Key`; deprecated and not the default for new work |
+
+Comfy API v2 is versioned and additive within v2. It runs against Comfy Cloud,
+dedicated Comfy API deployments, or a self-hosted ComfyUI through
+`comfy-api-proxy`. The official Python and TypeScript SDKs use the same API
+contract across those surfaces; changing the base URL is the normal migration
+path.
+
+For self-hosted ComfyUI, install and run the proxy alongside the server:
+
+```bash
+pip install comfy-api-proxy
+comfy-api-proxy
+```
+
+The default proxy listens on `http://127.0.0.1:8189` and forwards to the
+ComfyUI Server API at `http://127.0.0.1:8188`. Keep it on loopback unless a
+bearer token or authenticating reverse proxy protects the exposed service.
+
 Use local ComfyUI Server API when the user controls the machine, models, custom nodes, and GPU. Default base URL is usually `http://127.0.0.1:8188`; launching ComfyUI starts the HTTP server. For headless local use, `python main.py --disable-auto-launch` starts without opening the browser.
 
-Use Comfy Cloud API when the user wants managed GPUs and subscription-backed hosted execution. Cloud uses `https://cloud.comfy.org`, `X-API-Key`, and WebSocket updates at `wss://cloud.comfy.org/ws?clientId={uuid}&token={api_key}`. Treat the Cloud OpenAPI spec as experimental unless the docs say otherwise.
+Use Comfy API v2 when the user wants managed GPUs, a dedicated deployment, or
+one integration that can move between Cloud and self-hosted environments. The
+Cloud base URL is `https://cloud.comfy.org` and v2 uses
+`Authorization: Bearer <api-key>`.
+
+Use the raw local Server API when the user needs queue control, `/object_info`,
+local model discovery, custom-node inspection, or WebSocket events that v2 does
+not expose. The old Cloud v1 API remains relevant only for Cloud-specific
+features not yet covered by v2; its `X-API-Key` and WebSocket contract should
+not be presented as the preferred new integration path.
 
 Both local and Cloud use API-format workflows. Do not submit regular UI save-format JSON unless the endpoint explicitly accepts it.
 
@@ -98,7 +137,9 @@ Do not assume every node emits `executed`. Use `executing`, `execution_success`,
 
 Local workflows can include paid Partner Nodes. When calling headless/API flows, include the Comfy account key in `extra_data.api_key_comfy_org` only when needed. Redact it in logs, terminal output, tickets, screenshots, commits, and examples.
 
-Cloud API authentication uses `X-API-Key`. Do not confuse that header with local unauthenticated Server API behavior or partner-node `extra_data`.
+Comfy API v2 and Comfy API deployments use `Authorization: Bearer <api-key>`.
+Legacy Cloud v1 uses `X-API-Key`. Do not confuse either header with local
+unauthenticated Server API behavior or partner-node `extra_data`.
 
 ## Common API Failures
 
@@ -120,7 +161,7 @@ When turning a workflow into a callable skill or command, expose business parame
 
 ## Integration Checklist
 
-1. Confirm base URL and API flavor.
+1. Confirm base URL and API flavor: raw Server API, Comfy API v2, Router, or legacy Cloud v1.
 2. Fetch `/system_stats` and `/object_info`.
 3. Confirm the workflow is API format.
 4. Compare workflow `class_type` values against `/object_info`.
@@ -128,3 +169,7 @@ When turning a workflow into a callable skill or command, expose business parame
 6. Queue one minimal prompt and capture `prompt_id`.
 7. Monitor via WebSocket or poll `/history/{prompt_id}`.
 8. Retrieve outputs from history with `/view` or decode WebSocket image frames if using WebSocket image output.
+
+For v2 integrations, use the SDK's job polling and output-download helpers.
+Persist asset IDs or re-mint download URLs when needed; signed output URLs are
+temporary and are not durable public links.

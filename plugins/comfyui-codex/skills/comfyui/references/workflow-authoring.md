@@ -71,6 +71,17 @@ Prefer targeted edits:
 
 Do not rewrite a whole workflow just to change one prompt or seed. That is how small bugs audition for a starring role.
 
+## Current Graph Conveniences
+
+When the target ComfyUI version supports them:
+
+- Use a `Branch` node to keep named alternatives in one workflow instead of duplicating the whole graph.
+- Use LoRA stack nodes or chained `LoraLoader` nodes when comparing several adapters; keep stack order and strengths explicit.
+- Prefer templates that bundle or download their example inputs when teaching a workflow, then replace those inputs with user files after the first successful run.
+
+These are frontend/runtime conveniences, not substitutes for checking the
+exported API graph, installed node classes, and model files.
+
 ## Validation Checklist
 
 - JSON parses.

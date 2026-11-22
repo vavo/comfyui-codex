@@ -21,6 +21,7 @@ Primary sources:
 - [Workflow Gallery](#workflow-gallery)
 - [LTX-2.5 Workflows](#ltx-25-workflows)
 - [MiniMax H3 Workflows](#minimax-h3-workflows)
+- [MiniMax H3 Image](#minimax-h3-image)
 - [Agent Routing Checklist](#agent-routing-checklist)
 
 ## Learning Hub
@@ -284,6 +285,25 @@ If a model or generator is hosted through a partner integration, use the
 workflow's current authentication and billing instructions. Do not substitute
 an open-weight local model merely because the node name looks similar.
 
+## MiniMax H3 Image
+
+MiniMax H3 Image is a separate native image model that supports both
+text-to-image and reference-image editing with the same checkpoint. It is
+distilled for six sampling steps and can target output up to 4096x4096 when the
+runtime and workflow support it. Treat those limits as template/runtime facts,
+not universal hardware promises.
+
+Route to the current H3 Image workflow from the gallery when the user wants:
+
+- Fast text-to-image with a short sampling schedule.
+- Reference-image editing without switching to a separate edit checkpoint.
+- A local open-weight workflow or the corresponding Partner Node route.
+
+The current official guidance says H3 Image shares its Qwen3-VL text encoder
+with MiniMax H3 video. For local execution, verify the exact files and loader
+classes through `/models/{folder}` and `/object_info`; do not assume the video
+stack alone is sufficient.
+
 ## Agent Routing Checklist
 
 For a request mentioning one of these pages:
@@ -296,7 +316,7 @@ For a request mentioning one of these pages:
    boundary before execution.
 4. Route local requests to `comfy-mcp` or the local Server API based on the
    client's available tools.
-5. For LTX-2.5 or MiniMax H3, start from the gallery template and audit its
+5. For LTX-2.5, MiniMax H3, or MiniMax H3 Image, start from the gallery template and audit its
    exact node classes, model files, dimensions, audio/video outputs, and format.
 6. Use `workflow_lint.py`, `model_audit.py`, and `comfy_doctor.py` before a
    costly or long-running job.

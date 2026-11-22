@@ -3,11 +3,33 @@
 Use this reference for stable local ComfyUI Server API route shape. Verify exact payload details against the target server when possible.
 
 Primary sources:
+- https://docs.comfy.org/development/run-workflows/overview
+- https://docs.comfy.org/api-reference/v2/overview
+- https://docs.comfy.org/development/comfyui-server/api-proxy
 - https://docs.comfy.org/development/comfyui-server/comms_routes
 - https://docs.comfy.org/development/comfyui-server/comms_messages
 - https://docs.comfy.org/development/comfyui-server/api-examples
 - https://docs.comfy.org/development/cloud/openapi
 - https://docs.comfy.org/development/comfyui-server/api-key-integration
+
+## API Surface Selection
+
+For new Python or TypeScript integrations, prefer Comfy API v2 and the official
+SDKs. It runs on Comfy Cloud, Comfy API deployments, and self-hosted ComfyUI
+through `comfy-api-proxy`. Use the raw Server API when you need the full local
+queue, node, model, or WebSocket surface. Use Comfy Router for direct
+single-model calls.
+
+Comfy API v2 base URLs:
+
+| Surface | Base URL | Auth |
+| --- | --- | --- |
+| Comfy Cloud | `https://cloud.comfy.org` | `Authorization: Bearer <api-key>` |
+| Comfy API deployment | `https://{deployment}.run.comfy.app` | `Authorization: Bearer <api-key>` |
+| Self-hosted through proxy | `http://127.0.0.1:8189` | None by default; optional bearer token |
+
+The old Cloud v1 API at `https://cloud.comfy.org` uses `X-API-Key` and is
+deprecated. Keep it only for Cloud features that v2 does not yet cover.
 
 ## Local Server Defaults
 
@@ -92,9 +114,11 @@ Expect JSON message types such as:
 
 Do not rely on one event type alone. Use WebSocket for progress and `/history/{prompt_id}` for final output metadata.
 
-## Cloud Notes
+## Cloud And V2 Notes
 
-Use Cloud docs/OpenAPI for current Cloud endpoints. Do not assume local unauthenticated routes, local files, or local model folders exist in Cloud. Cloud API uses API keys; redact `X-API-Key` and related account tokens.
+Do not assume local unauthenticated routes, local files, or local model folders
+exist in Cloud. For v2, use the official SDK or API reference and redact bearer
+tokens. For legacy v1, redact `X-API-Key` and related account tokens.
 
 ## Failure Map
 

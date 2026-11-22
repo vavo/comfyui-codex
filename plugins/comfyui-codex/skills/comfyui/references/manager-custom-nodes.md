@@ -46,7 +46,11 @@ Use legacy git-clone Manager installs only for older setups that actually requir
 
 ## Manager Configuration
 
-Manager configuration depends on ComfyUI version and user directory. Newer Manager versions use a protected user path, while older versions used a Manager folder under the default user directory.
+Manager configuration depends on ComfyUI version and user directory. Starting
+with Manager V3.38, current ComfyUI releases use a protected system path. The
+path is normally `<USER_DIRECTORY>/__manager/` for ComfyUI v0.3.76+ with the
+System User API; older installs commonly use
+`<USER_DIRECTORY>/default/ComfyUI-Manager/`.
 
 Important files and directories:
 
@@ -57,8 +61,14 @@ Important files and directories:
 - `pip_auto_fix.list`: packages Manager may restore.
 - `snapshots/`: saved Manager snapshots.
 - `startup-scripts/`: Manager startup scripts.
+- `components/`: Manager component files on current versions.
 
-When a Manager behavior seems blocked, check security level, network mode, risk level, and package allow/deny config before assuming the UI is broken.
+When a Manager behavior seems blocked, check security level, network mode, risk
+level, and package allow/deny config before assuming the UI is broken. Current
+security levels are `strong`, `normal`, `normal-`, and `weak`; high-risk
+operations include arbitrary git URLs, pip installs, and non-default custom
+nodes. `public`, `private`, and `offline` network modes also change what the
+Manager can discover or install.
 
 ## Custom Node Install Methods
 

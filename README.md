@@ -14,7 +14,7 @@ Project website: [github.com/vavo/comfyui-codex](https://github.com/vavo/comfyui
 
 - **Installation help without install-method soup**: Desktop, Windows Portable, manual git/venv, Comfy CLI, hosted runtimes, and Comfy Cloud get treated as different setups because, annoyingly, they are.
 - **ComfyUI-Manager and custom nodes covered**: enablement, legacy mode, missing-node installs, dependency handling, snapshots, and import-failure triage.
-- **API workflows that can actually run**: local Server API, Comfy Cloud API, WebSocket monitoring, `/history`, `/view`, `/object_info`, and `/models` checks.
+- **API workflows that can actually run**: local Server API, Comfy API v2 and SDK/proxy routing, legacy Cloud API boundaries, WebSocket/SSE monitoring, `/history`, `/view`, `/object_info`, and `/models` checks.
 - **Workflow repair before ritual reinstalling**: API/editor format detection, node-class validation, missing model checks, and targeted graph patching.
 - **Agent-safe execution patterns**: wraps workflows with friendly parameters like `prompt`, `seed`, `width`, and `image` instead of making users poke node IDs for sport.
 - **Evidence-first troubleshooting**: reads logs, runtime endpoints, workflow JSON, model folders, and custom-node state before guessing.
@@ -23,13 +23,13 @@ Project website: [github.com/vavo/comfyui-codex](https://github.com/vavo/comfyui
 
 - **One Codex skill**: `comfyui`, with concise routing and operational rules.
 - **Local Knowledge Pack**: compact references for install paths, Manager/custom nodes, endpoints, canvas/interface, workflow tutorials, workflow JSON, recipes, models, prompting, parameters, and troubleshooting playbooks.
-- **API integration reference**: local and Cloud APIs, submit/status/result loops, WebSocket events, endpoint triage, and output retrieval.
+- **API integration reference**: local Server API, Comfy API v2, SDKs, self-hosted API proxy, Comfy Router, legacy Cloud API boundaries, submit/status/result loops, and output retrieval.
 - **Workflow authoring reference**: API JSON shape, patching rules, validation checklist, recipes, and agent-safe packaging.
 - **Comfy.org hub guide**: Learning paths, Comfy Agent/MCP selection, workflow-gallery routing, and LTX-2.5/MiniMax H3 preflight.
 - **Agent/MCP/App/interface guide**: Comfy Agent, official MCP lanes, local API contract, App Mode builder flow, UI panels, and Mask Editor guidance.
 - **Golden workflow library**: local API-format workflow fixtures for text-to-image, LoRA stacking, and upscaling, with catalog validation.
 - **Error and custom-node resolvers**: classify ComfyUI error payloads and map known missing `class_type` values to likely node packs.
-- **Model-family decision guide**: route SD 1.5, SDXL, modern image/edit/video families, LoRA, ControlNet, and upscalers by task and runtime.
+- **Model-family decision guide**: route SD 1.5, SDXL, modern image/edit/video families, MiniMax H3 Image, LoRA, ControlNet, and upscalers by task and runtime.
 - **Hosted GPU playbook**: Runpod/notebook-style API reachability, mounted storage, model persistence, custom-node, disk, and startup checks.
 - **Skill evaluation suite**: pressure prompts, acceptance criteria, and offline validation commands so the skill can be tested without a live GPU.
 - **Troubleshooting reference**: startup, frontend, missing node, missing model, VRAM, API, import-failure, and output-retrieval paths.

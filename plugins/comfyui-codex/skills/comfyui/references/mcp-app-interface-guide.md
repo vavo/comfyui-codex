@@ -11,6 +11,8 @@ Use this when the user asks how Codex should operate ComfyUI through Comfy Agent
 - Mask Editor: https://docs.comfy.org/interface/maskeditor
 - Server routes: https://docs.comfy.org/development/comfyui-server/comms_routes
 - WebSocket messages: https://docs.comfy.org/development/comfyui-server/comms_messages
+- Comfy API v2: https://docs.comfy.org/api-reference/v2/overview
+- Comfy Router: https://docs.comfy.org/development/comfy-router/quickstart
 
 ## Mode Selection
 
@@ -26,7 +28,7 @@ Choose the operating mode before giving instructions:
 | "Inpaint this image" | Mask Editor + workflow | Use Mask Editor for mask creation, then inpaint workflow validation. |
 | "Package workflow for Codex" | Skill/workflow wrapper | Expose friendly schema fields and keep API-format workflow fixtures local. |
 
-The official agent-tools matrix now separates three first-party lanes: Comfy MCP, Comfy Agent, and Comfy CLI. Comfy Agent is generally available on Comfy Cloud and is coming to Comfy Desktop; it is not evidence that a local Desktop installation already has the feature. Local ComfyUI can still be driven by agents through its running Server API or local MCP.
+The official agent-tools matrix now separates three first-party lanes: Comfy MCP, Comfy Agent, and Comfy CLI. Comfy Agent is generally available on Comfy Cloud and is coming to Comfy Desktop; it is not evidence that a local Desktop installation already has the feature. Comfy MCP is one product with Cloud and local connections, while Comfy API v2 and Comfy Router are separate programmatic surfaces.
 
 ## Comfy Agent
 
@@ -46,6 +48,10 @@ For file-system access, private custom nodes, or deterministic automation,
 prefer local MCP or the local Server API.
 
 ## Local ComfyUI API Interface Contract
+
+For new Python or TypeScript applications, prefer Comfy API v2 and its SDKs.
+Use the raw Server API below when full local queue, node, model, or WebSocket
+access is required. Use Comfy Router for a direct single-model request.
 
 Minimum read-only checks:
 

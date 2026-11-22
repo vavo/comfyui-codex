@@ -8,6 +8,7 @@ Primary sources:
 - https://docs.comfy.org/installation/comfyui_portable_windows
 - https://docs.comfy.org/installation/manual_install
 - https://docs.comfy.org/comfy-cli/getting-started
+- https://docs.comfy.org/installation/update_comfyui
 - https://docs.comfy.org/development/comfyui-server/startup-flags
 
 ## Decision Matrix
@@ -16,7 +17,8 @@ Primary sources:
 | --- | --- | --- | --- |
 | New Windows user | Comfy Desktop or Windows Portable | Least setup friction; portable is self-contained | UI opens; `/system_stats` responds |
 | New Apple Silicon macOS user | Comfy Desktop | Desktop handles install/runtime details | UI opens; Metal device appears in stats |
-| Linux desktop/server | Manual install or Comfy CLI | Better source/runtime control | venv active; `python main.py` starts |
+| Linux desktop user | Comfy Desktop, manual install, or Comfy CLI | Desktop now has official `.deb` and AppImage packages; manual/CLI gives more control | UI or `python main.py` starts |
+| Linux server | Manual install or Comfy CLI | Better source/runtime control | venv active; `python main.py` starts |
 | Remote GPU, notebook, Docker, Runpod | Provider image first | Paths and Python env are provider-specific | server URL, logs, mounted storage |
 | Automation/agent workflow | Comfy CLI or manual install | Repeatable commands and predictable paths | command outputs plus API probes |
 | Managed execution | Comfy Cloud | No local GPU/runtime management | API key, Cloud workflow behavior |
@@ -47,7 +49,7 @@ Use for users who want the least manual setup.
 Key points:
 
 - Desktop manages ComfyUI instances, updates, snapshots, environments, custom nodes, models, workflows, and settings.
-- Official docs describe Desktop support for Windows and Apple Silicon macOS; check current docs before promising another platform.
+- Official packages now cover Windows, Apple Silicon macOS, and Linux (`.deb` or AppImage). Linux source builds require x64, Ubuntu 22.04+ recommended, and Node.js 24 LTS or later.
 - Desktop instances can have separate paths and environments.
 - Desktop users should usually use Desktop's controls for install/update/snapshot operations before falling back to manual file surgery.
 
@@ -115,6 +117,10 @@ Manual install repair loop:
 6. If custom nodes may be involved, retry with `--disable-all-custom-nodes`.
 7. Probe `/system_stats` and `/object_info`.
 
+Current Python guidance is Python 3.13 for the best-supported path, Python
+3.12 as a fallback for custom-node compatibility, and caution with Python 3.14
+because some custom nodes may not support it yet.
+
 ## Comfy CLI
 
 Use when the user wants repeatable terminal setup and management.
@@ -127,6 +133,22 @@ source venv/bin/activate
 pip install comfy-cli
 comfy install
 ```
+
+For a new interactive setup, prefer the current wizard:
+
+```bash
+comfy setup
+comfy setup --where cloud
+```
+
+The wizard handles local/cloud routing, browser authentication, project
+directory selection, connectivity verification, and optional agent-skill
+installation. For CI or headless setup, use `--api-key` and
+`--non-interactive`; never put the key in committed scripts or logs.
+
+The CLI can route local or Cloud work. Use `--where local|cloud`,
+`COMFY_WHERE`, or `comfy set-default --where cloud` when the target must be
+explicit.
 
 Useful lanes:
 

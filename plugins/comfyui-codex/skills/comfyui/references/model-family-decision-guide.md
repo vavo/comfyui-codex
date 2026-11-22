@@ -26,6 +26,7 @@ Model availability changes by install, cloud image, mounted volume, and Manager 
 | --- | --- | --- | --- |
 | Fast general txt2img | SD 1.5-class | Checkpoint loader, CLIP prompt, latent, sampler, VAE decode | Low VRAM, huge custom-node ecosystem, older quality ceiling. |
 | Higher quality still images | SDXL-class | SDXL checkpoint, larger latent, SDXL-aware prompting | More VRAM and slower than SD 1.5. |
+| Fast open-weight text-to-image or reference editing | MiniMax H3 Image | H3 Image workflow with text or reference-image input | Six-step distilled path; verify exact model stack and local VRAM before promising 4096 output. |
 | Modern prompt following | Flux-class or current transformer family | Separate diffusion/text encoders may appear | Check loader classes and model folder requirements. |
 | Image edit/instruct | Edit-focused family | Load image, edit prompt, model-specific conditioning | Do not force txt2img assumptions onto edit workflows. |
 | Video generation | Wan/Hunyuan/LTX/current video stack | Text/image conditioning, temporal model, video combine | Often custom nodes plus large model folders. |

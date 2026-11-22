@@ -44,7 +44,7 @@ Use `scripts/comfy_probe.py`, `scripts/comfy_doctor.py`, `scripts/workflow_lint.
 
 1. Identify target runtime: local ComfyUI server, Comfy Desktop, portable Windows build, cloud notebook, Runpod/Jupyter, Comfy Cloud, or Comfy Agent on Cloud.
 2. For install work, identify install type, OS, GPU, Python environment, startup command, and whether Manager/custom nodes are involved before giving commands.
-3. Establish the interface: local defaults to `http://127.0.0.1:8188`; Cloud API uses `https://cloud.comfy.org` with `X-API-Key`; Cloud MCP and Comfy Agent use their client/account authentication flows.
+3. Establish the interface: local Server API defaults to `http://127.0.0.1:8188`; new external integrations should prefer Comfy API v2 and its SDKs; self-hosted v2 uses `comfy-api-proxy`; legacy Cloud v1 uses `X-API-Key`; Cloud MCP and Comfy Agent use their client/account authentication flows.
 4. Bootstrap facts: collect `/system_stats`, `/object_info`, `/models`, configured workflow folders, available models, and whether the user expects local-first or Cloud behavior.
 5. Inspect before editing: detect API vs editor workflow JSON, call safe GET endpoints, and compare workflow `class_type` values with `/object_info` when available.
 6. For workflow changes, modify the smallest set of node inputs. Do not invent custom node class names; fetch node definitions or ask for the workflow/custom node source.
@@ -62,6 +62,8 @@ Use `scripts/comfy_probe.py`, `scripts/comfy_doctor.py`, `scripts/workflow_lint.
 - Prefer the local golden workflow catalog for routine fixture-driven examples, then verify against live `/object_info` and `/models` when a server is available.
 - Preserve both mental models: API format runs, editor/GUI format is what the canvas opens and lays out.
 - Use WebSocket plus `/history/{prompt_id}` for production-ish local integrations; use plain `POST /prompt` only for fire-and-forget jobs.
+- Prefer Comfy API v2 plus the official Python/TypeScript SDKs for new integrations. Use the raw local Server API when full self-hosted queue, node, model, or filesystem-adjacent control is required.
+- Use Comfy Router for direct single-model calls; do not force a one-model request through a full workflow deployment unless graph composition is part of the requirement.
 - Use Comfy Agent for canvas-aware building/editing/running when it is available; it is a first-party in-app assistant, not this plugin and not a replacement for the local Server API.
 - Keep API keys out of logs and commits. Redact `X-API-Key`, Comfy account keys, cloud tokens, and notebook URLs.
 - Install Python dependencies into the Python environment that actually runs ComfyUI. Installing into system Python is the classic "looks busy, fixes nothing" move.
