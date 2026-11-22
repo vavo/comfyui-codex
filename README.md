@@ -10,6 +10,59 @@ The plugin is intentionally not a dumped encyclopedia. The trigger skill stays l
 
 Project website: [github.com/vavo/comfyui-codex](https://github.com/vavo/comfyui-codex)
 
+## Start Here
+
+This plugin adds ComfyUI knowledge and diagnostics to Codex. It does not
+install ComfyUI itself. Install the plugin first, then ask Codex to help you
+choose and set up the right ComfyUI path for your computer.
+
+### Recommended: install from GitHub
+
+Open a terminal and run:
+
+```bash
+codex plugin marketplace add vavo/comfyui-codex
+codex plugin add comfyui-codex@personal
+```
+
+The first command adds this repository as a Codex plugin source. The second
+installs the plugin from that source.
+
+After installation, start a new Codex chat and try:
+
+```text
+Use $comfyui to explain the easiest way to install ComfyUI for my computer.
+```
+
+You can also ask it to troubleshoot an existing setup:
+
+```text
+Use $comfyui to debug my ComfyUI workflow.
+```
+
+### Uploading to Platform
+
+Download the ZIP from [GitHub](https://github.com/vavo/comfyui-codex), then
+upload that repository ZIP to Platform. Upload the repository as downloaded;
+do not upload only the inner `plugins/comfyui-codex/` folder.
+
+The repository includes the required upload manifest at
+`.codex-plugin/plugin.json`, so a normal GitHub ZIP has the files Platform
+needs.
+
+### Installing from a local checkout
+
+Use this when you are developing or editing the plugin itself:
+
+```bash
+git clone https://github.com/vavo/comfyui-codex.git
+cd comfyui-codex
+codex plugin marketplace add .
+codex plugin add comfyui-codex@personal
+```
+
+Start a new Codex chat after installing or updating the plugin.
+
 ## Why ComfyUI Codex
 
 - **Installation help without install-method soup**: Desktop, Windows Portable, manual git/venv, Comfy CLI, hosted runtimes, and Comfy Cloud get treated as different setups because, annoyingly, they are.
@@ -38,27 +91,13 @@ Project website: [github.com/vavo/comfyui-codex](https://github.com/vavo/comfyui
 - **Read-only tool suite**: `comfy_probe.py`, `comfy_doctor.py`, `workflow_lint.py`, `model_audit.py`, `error_explainer.py`, `custom_node_resolver.py`, and `workflow_catalog.py`.
 - **Fixture/test suite**: sample workflows, server snapshots, expected JSON outputs, and offline unit tests.
 
-**Quick Start:**
-
-```bash
-codex plugin marketplace add <repo-root>
-codex plugin add comfyui-codex@personal
-```
-
-For Platform ZIP upload, upload the repository ZIP. The root `.codex-plugin/plugin.json` points at the packaged skill under `plugins/comfyui-codex/skills/`.
-
-Then start a new Codex thread and try:
-
-```text
-Use $comfyui to debug my ComfyUI workflow.
-```
-
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for current unreleased changes and validation notes.
 
 ## Contents
 
+- [Start Here](#start-here)
 - [Why ComfyUI Codex](#why-comfyui-codex)
 - [What's In The Box?](#whats-in-the-box)
 - [Changelog](#changelog)
@@ -737,31 +776,47 @@ Expected result: 7 tests pass.
 
 ## Install In Codex
 
-This repository already contains a repo-local marketplace:
+### Recommended: GitHub install
 
-```text
-<repo-root>/.agents/plugins/marketplace.json
-```
-
-If this marketplace is not configured in Codex yet, add the repository root as the marketplace source:
+For the normal installation, run:
 
 ```bash
-codex plugin marketplace add <repo-root>
-```
-
-Codex expects the repository root here because it discovers the marketplace file at:
-
-```text
-<repo-root>/.agents/plugins/marketplace.json
-```
-
-Do not pass `<repo-root>/.agents/plugins` as the source; that directory contains the manifest, but it is not the supported marketplace root for the current Codex CLI.
-
-Then install the plugin from that marketplace:
-
-```bash
+codex plugin marketplace add vavo/comfyui-codex
 codex plugin add comfyui-codex@personal
 ```
+
+This repository contains the marketplace file Codex needs, so no manual file
+path is required.
+
+### Local checkout install
+
+For plugin development, clone the repository and run the commands from its
+root directory:
+
+```bash
+git clone https://github.com/vavo/comfyui-codex.git
+cd comfyui-codex
+codex plugin marketplace add .
+codex plugin add comfyui-codex@personal
+```
+
+The repository's marketplace file is:
+
+```text
+<repo-root>/.agents/plugins/marketplace.json
+```
+
+Codex discovers it from the repository root. Do not pass
+`<repo-root>/.agents/plugins` as the source; that directory contains the
+manifest, but it is not the marketplace root.
+
+### Verify the install
+
+```bash
+codex plugin list
+```
+
+Then start a new Codex chat and invoke the skill with `$comfyui`.
 
 ## Upload To Platform
 
